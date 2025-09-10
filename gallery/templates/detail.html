@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ art.title }}{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <img src="{{ art.image.url }}" class="img-fluid mb-3" alt="{{ art.title }}">
+  <h2>{{ art.title }}</h2>
+  <p class="text-muted">by {{ art.owner.username }} • {{ art.created_at|date:"Y-m-d H:i" }}</p>
+  <p>{{ art.description|linebreaks }}</p>
+</div>
+{% endblock %}

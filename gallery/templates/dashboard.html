@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}My Panel{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="m-0">My Artworks</h1>
+  <a href="{% url 'art_create' %}" class="btn btn-primary">+ New Artwork</a>
+</div>
+<table class="table table-striped align-middle">
+  <thead><tr><th>Preview</th><th>Title</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+  {% for art in arts %}
+    <tr>
+      <td style="width:120px"><img src="{{ art.image.url }}" class="img-fluid" alt=""></td>
+      <td>{{ art.title }}</td>
+      <td>{{ art.created_at|date:"Y-m-d H:i" }}</td>
+      <td class="text-end">
+        <a href="{% url 'art_detail' art.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+        <a href="{% url 'art_update' art.pk %}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{% url 'art_delete' art.pk %}" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No items yet — <a href="{% url 'art_create' %}">add one</a>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

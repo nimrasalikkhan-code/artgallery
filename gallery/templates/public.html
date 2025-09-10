@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Public Gallery{% endblock %}
+{% block content %}
+<h1 class="mb-3">Public Gallery</h1>
+<div class="row g-3">
+  {% for art in arts %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <a href="{% url 'art_detail' art.pk %}" class="text-decoration-none">
+      <div class="card h-100">
+        <img src="{{ art.image.url }}" class="card-img-top" alt="{{ art.title }}">
+        <div class="card-body">
+          <h6 class="card-title mb-0">{{ art.title }}</h6>
+          <small class="text-muted">by {{ art.owner.username }}</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+    <p>No artworks yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

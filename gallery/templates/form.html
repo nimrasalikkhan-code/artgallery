@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} Artwork{% endblock %}
+{% block content %}
+<h1 class="mb-3">{{ mode }} Artwork</h1>
+<form method="post" enctype="multipart/form-data" class="card p-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div><button class="btn btn-success">Save</button></div>
+</form>
+{% endblock %}
